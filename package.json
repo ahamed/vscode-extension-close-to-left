@@ -1,0 +1,64 @@
+{
+  "name": "close-tabs-to-left",
+  "displayName": "Close Tabs to Left",
+  "description": "Adds a context menu option to close all tabs to the left of the selected tab",
+  "version": "1.0.0",
+  "publisher": "ahamed",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahamed/vscode-extension-close-to-left"
+  },
+  "keywords": [
+    "tabs",
+    "close",
+    "tab management",
+    "editor",
+    "productivity",
+    "workspace"
+  ],
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.closeTabsToLeft",
+        "title": "Close to the Left",
+        "enablement": "closeTabsToLeft.hasTabsToLeft"
+      }
+    ],
+    "menus": {
+      "editor/title/context": [
+        {
+          "command": "extension.closeTabsToLeft",
+          "group": "1_close"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.x",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.45.0",
+    "typescript": "^5.1.6"
+  }
+}
+
